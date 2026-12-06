@@ -8,13 +8,15 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "luta": "tsx src/luta-no-console.ts"
+    "luta": "tsx src/luta-no-console.ts",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "pixi.js": "^8.23.0"
