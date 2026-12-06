@@ -6,7 +6,7 @@ Jogo web de luta por turnos. Devs colam bots em JavaScript, a luta é simulada d
 
 ## Stack
 
-- TypeScript e PixiJS.
+- TypeScript, PixiJS e Vite (build e dev server).
 - QuickJS em WASM (`quickjs-emscripten`) dentro de um Web Worker.
 - Motor (`simular`) separado do player e do render.
 

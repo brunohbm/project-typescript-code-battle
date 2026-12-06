@@ -9,9 +9,18 @@ Jogo web de luta por turnos em que devs escrevem bots em JavaScript que lutam en
 - Golpes em triângulo: ataque > agarrão > defesa > ataque, com decisões simultâneas.
 - Visual placeholder com game feel: partículas, tremor e hit stop.
 
+## Como rodar
+
+```bash
+npm install
+npm run dev
+```
+
+Abra o endereço que o Vite mostra (padrão: http://localhost:5173).
+
 ## Stack
 
-- TypeScript e PixiJS.
+- TypeScript, PixiJS e Vite.
 - QuickJS em WASM (`quickjs-emscripten`) dentro de um Web Worker, para o código dos devs.
 - Motor separado do desenho.
 
