@@ -31,7 +31,7 @@ Estas regras valem para todo código. Quebrar uma delas quebra o determinismo ou
 - O log guarda semente, códigos, decisões e a versão do motor.
 
 **Balanceamento**
-- Golpe punível quando defendido: startup do golpe mais rápido do oponente < recovery − blockstun. Atenção à borda (`<`, não `<=`).
+- Golpe punível quando defendido: startup do golpe mais rápido do oponente ≤ ativo + recovery − blockstun (golpe bloqueado no 1º frame ativo). Com igual, pune. Use `punivel()` de `src/motor/regras.ts`.
 - Golpe novo passa pelo teste do valor esperado. Se dominar, corrija pelo risco (recovery, startup) antes do dano.
 
 ## Fora do escopo do MVP

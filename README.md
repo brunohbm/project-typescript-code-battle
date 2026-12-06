@@ -18,6 +18,8 @@ npm run dev
 
 Abra o endereço que o Vite mostra (padrão: http://localhost:5173).
 
+Luta de bots fixos no console: `npm run luta -- aleatorio punidor 42` (bot 1, bot 2, semente). Bots: `agressivo`, `aleatorio`, `punidor`.
+
 ## Stack
 
 - TypeScript, PixiJS e Vite.
