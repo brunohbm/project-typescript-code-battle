@@ -2,6 +2,7 @@
 
 import { punidor } from "../bots/exemplos";
 import { estadoInicial, passo } from "./passo";
+import { FRAME_DATA } from "./regras";
 import type { Decisao, DecisoesDoFrame, Estado, Golpe } from "./tipos";
 
 export const OPCOES: readonly Golpe[] = ["ataque", "agarrao", "defesa"];
@@ -9,7 +10,10 @@ export const OPCOES: readonly Golpe[] = ["ataque", "agarrao", "defesa"];
 /** Depois da primeira escolha, os dois jogam como o punidor: defendem e punem o que dá. */
 function depois(eu: 0 | 1, e: Estado): Decisao {
   const rngNaoUsado = () => 0;
-  return punidor({ frame: e.frame, eu: e.lutadores[eu], oponente: e.lutadores[eu === 0 ? 1 : 0] }, rngNaoUsado);
+  return punidor(
+    { frame: e.frame, eu: e.lutadores[eu], oponente: e.lutadores[eu === 0 ? 1 : 0], golpes: FRAME_DATA },
+    rngNaoUsado,
+  );
 }
 
 /**

@@ -9,6 +9,14 @@ Jogo web de luta por turnos. Devs colam bots em JavaScript, a luta é simulada d
 - TypeScript, PixiJS e Vite (build e dev server).
 - QuickJS em WASM (`quickjs-emscripten`) dentro de um Web Worker.
 - Motor (`simular`) separado do player e do render.
+- Testes com Vitest. Rode `npm test` e `npm run typecheck` antes de cada commit.
+
+## Mapa do código
+
+- `src/motor/`: simulação pura (`passo`, `lutar`, `simular`), regras, rng, balanceamento. Não importa nada do navegador.
+- `src/sandbox/`: QuickJS. `sandbox.ts` não depende do navegador (os testes usam a variante Node); `worker.ts` usa a variante do navegador.
+- `src/replay/`: `player.ts` (escolhe o frame), `eventos.ts` (derivados dos estados), `render.ts` (PixiJS).
+- `src/duelo/`: melhor de 3.
 
 ## Regras de construção
 
@@ -29,6 +37,7 @@ Estas regras valem para todo código. Quebrar uma delas quebra o determinismo ou
 - Três peças: `simular(log)` calcula os estados; o player só escolhe qual frame mostrar (pelo tempo, com acumulador); o render desenha.
 - O render é puro: lê o estado, nunca o muda, nunca chama `rng()` nem `Math.random()`.
 - O log guarda semente, códigos, decisões e a versão do motor.
+- Mudou frame data, regra do `passo` ou limite da sandbox? Suba `VERSAO_MOTOR` em `src/motor/regras.ts`: o resultado das lutas antigas muda.
 
 **Balanceamento**
 - Golpe punível quando defendido: startup do golpe mais rápido do oponente ≤ ativo + recovery − blockstun (golpe bloqueado no 1º frame ativo). Com igual, pune. Use `punivel()` de `src/motor/regras.ts`.

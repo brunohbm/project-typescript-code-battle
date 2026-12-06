@@ -12,14 +12,11 @@ export const aleatorio: Bot = (_visao, rng) => {
   return "esperar";
 };
 
-/** Startup do ataque. Repetido aqui porque o bot só enxerga a visão, não o motor. */
-const STARTUP_DO_ATAQUE = 4;
-
 /**
  * Defende; ataca só quando o oponente está em recovery e ainda vai ficar lá
  * tempo bastante para o ataque chegar (restante ≥ startup: na borda, acerta).
  */
-export const punidor: Bot = ({ oponente }) => {
-  if (oponente.fase === "recovery" && oponente.restante >= STARTUP_DO_ATAQUE) return "ataque";
+export const punidor: Bot = ({ oponente, golpes }) => {
+  if (oponente.fase === "recovery" && oponente.restante >= golpes.ataque.startup) return "ataque";
   return "defesa";
 };

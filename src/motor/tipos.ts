@@ -53,6 +53,8 @@ export interface Visao {
   frame: number;
   eu: Lutador;
   oponente: Lutador;
+  /** Tabela de frame data, para o bot calcular punições. */
+  golpes: Record<Golpe, FrameData>;
 }
 
 /** Um bot fixo. Recebe a visão e o próprio rng, devolve a decisão. */
@@ -68,6 +70,7 @@ export interface EntradaDoLog {
 export interface Log {
   versaoMotor: string;
   semente: number;
-  bots: [string, string];
+  /** Código-fonte de cada bot (para bots fixos, o nome). */
+  codigos: [string, string];
   decisoes: EntradaDoLog[];
 }

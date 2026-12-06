@@ -1,5 +1,5 @@
 import { estadoInicial, passo } from "./passo";
-import { decisaoValida, VERSAO_MOTOR } from "./regras";
+import { decisaoValida, FRAME_DATA, VERSAO_MOTOR } from "./regras";
 import { criarRng, sementeDoLutador } from "./rng";
 import type { Bot, Decisao, DecisoesDoFrame, EntradaDoLog, Estado, Log } from "./tipos";
 
@@ -22,7 +22,12 @@ export function lutar(
       for (const i of [0, 1] as const) {
         const eu = estado.lutadores[i];
         if (eu.fase !== "livre") continue;
-        const visao = structuredClone({ frame: estado.frame, eu, oponente: estado.lutadores[i === 0 ? 1 : 0] });
+        const visao = structuredClone({
+          frame: estado.frame,
+          eu,
+          oponente: estado.lutadores[i === 0 ? 1 : 0],
+          golpes: FRAME_DATA,
+        });
         const decisao = perguntar(bots[i].bot, visao, rngs[i]);
         doFrame[i] = decisao;
         decisoes.push({ frame: estado.frame, lutador: i, decisao });
@@ -32,7 +37,7 @@ export function lutar(
     estados.push(estado);
   }
 
-  const log: Log = { versaoMotor: VERSAO_MOTOR, semente, bots: [bots[0].nome, bots[1].nome], decisoes };
+  const log: Log = { versaoMotor: VERSAO_MOTOR, semente, codigos: [bots[0].nome, bots[1].nome], decisoes };
   return { log, estados };
 }
 

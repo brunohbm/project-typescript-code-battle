@@ -40,3 +40,18 @@ export function vantagemNoBloqueio(golpe: "ataque" | "agarrao"): number {
 export function punivel(golpe: "ataque" | "agarrao", startupDoPunidor: number): boolean {
   return startupDoPunidor <= -vantagemNoBloqueio(golpe);
 }
+
+// Limites da sandbox. Fazem parte das regras: mudar um deles muda o resultado das lutas,
+// então muda também a VERSAO_MOTOR.
+
+/**
+ * Orçamento de CPU por turno, em "ticks" do QuickJS. O interpretador chama o
+ * interrupt handler a cada ~10 mil operações; contamos as chamadas, não o tempo.
+ * Assim o limite é igual em qualquer máquina.
+ */
+export const LIMITE_DE_TICKS_POR_TURNO = 100;
+/** Orçamento para carregar o código (o topo do arquivo do dev). */
+export const LIMITE_DE_TICKS_NA_CARGA = 200;
+/** Memória fixa por bot. */
+export const LIMITE_DE_MEMORIA = 16 * 1024 * 1024;
+export const LIMITE_DE_PILHA = 256 * 1024;

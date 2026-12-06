@@ -4,13 +4,59 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Batalha de código</title>
-    <style>
-      html, body { margin: 0; height: 100%; background: #111; }
-      #app { display: grid; place-items: center; height: 100%; }
-    </style>
+    <link rel="stylesheet" href="/src/estilo.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <header>
+      <h1>Batalha de código</h1>
+      <label>Semente da partida <input id="semente" type="number" min="0" /></label>
+      <button id="novo-duelo" type="button">Novo duelo</button>
+      <div id="placar" aria-live="polite"></div>
+    </header>
+
+    <main>
+      <section class="dev" data-dev="0">
+        <input class="nome" value="Dev 1" aria-label="Nome do dev 1" />
+        <textarea class="codigo" spellcheck="false" aria-label="Código do dev 1"></textarea>
+        <div class="relatorio" aria-live="polite"></div>
+      </section>
+
+      <section id="centro">
+        <div id="arena"></div>
+        <div id="controles">
+          <button data-acao="inicio" type="button" title="Início">⏮</button>
+          <button data-acao="voltar" type="button" title="Frame anterior (←)">◀ 1</button>
+          <button data-acao="tocar" type="button" title="Tocar / pausar (espaço)">▶</button>
+          <button data-acao="avancar" type="button" title="Próximo frame (→)">1 ▶</button>
+          <span class="velocidades">
+            <button data-velocidade="1" type="button" class="ativa">1×</button>
+            <button data-velocidade="0.5" type="button">0,5×</button>
+            <button data-velocidade="0.25" type="button">0,25×</button>
+          </span>
+          <input id="linha-do-tempo" type="range" min="0" max="0" value="0" aria-label="Frame" />
+        </div>
+        <div id="rounds"></div>
+        <button id="lutar" type="button">Lutar round 1</button>
+        <p id="status" aria-live="polite"></p>
+        <details>
+          <summary>API do bot</summary>
+          <ul>
+            <li><code>function decidir(visao)</code> roda quando seu lutador está livre. Devolva <code>"ataque"</code>, <code>"agarrao"</code>, <code>"defesa"</code> ou <code>"esperar"</code>.</li>
+            <li><code>visao.frame</code>, <code>visao.eu</code> e <code>visao.oponente</code> (<code>vida</code>, <code>acao</code>, <code>fase</code>, <code>restante</code>), <code>visao.golpes</code> (frame data).</li>
+            <li>Acaso só por <code>rng()</code> (ou <code>Math.random()</code>, que vira o mesmo rng). <code>Date.now()</code> devolve o frame.</li>
+            <li>Variáveis globais duram a luta toda: dá para guardar memória entre turnos.</li>
+            <li>Erro, valor inválido, CPU ou memória estourada: o turno vale <code>"esperar"</code>. <code>console.log</code> aparece embaixo do código.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="dev" data-dev="1">
+        <input class="nome" value="Dev 2" aria-label="Nome do dev 2" />
+        <textarea class="codigo" spellcheck="false" aria-label="Código do dev 2"></textarea>
+        <div class="relatorio" aria-live="polite"></div>
+      </section>
+    </main>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
