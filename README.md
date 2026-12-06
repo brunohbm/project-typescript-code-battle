@@ -1,1 +1,22 @@
-# project-typescript-code-battle
+# Batalha de código
+
+Jogo web de luta por turnos em que devs escrevem bots em JavaScript que lutam entre si, com simulação determinística e replay.
+
+## O que tem no MVP
+
+- Página local, sem servidor.
+- Dois códigos colados, luta por turnos, replay.
+- Golpes em triângulo: ataque > agarrão > defesa > ataque, com decisões simultâneas.
+- Visual placeholder com game feel: partículas, tremor e hit stop.
+
+## Stack
+
+- TypeScript e PixiJS.
+- QuickJS em WASM (`quickjs-emscripten`) dentro de um Web Worker, para o código dos devs.
+- Motor separado do desenho.
+
+## Documentação
+
+- [Brief](docs/brief.md): escopo, decisões, riscos, plano e critério de sucesso.
+- [Nota da ideia](docs/ideia.md): origem e exploração.
+- [CLAUDE.md](CLAUDE.md): regras para o Claude Code.
