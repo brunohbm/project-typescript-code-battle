@@ -17,6 +17,7 @@ Jogo web de luta por turnos. Devs colam bots em JavaScript, a luta é simulada d
 - `src/sandbox/`: QuickJS. `sandbox.ts` não depende do navegador (os testes usam a variante Node); `worker.ts` usa a variante do navegador.
 - `src/replay/`: `player.ts` (escolhe o frame), `eventos.ts` (derivados dos estados), `render.ts` (PixiJS).
 - `src/duelo/`: melhor de 3.
+- `src/docs/`: aba "Golpes e API". Tabelas vêm de `FRAME_DATA` e `troca()`; os exemplos são testados na sandbox.
 
 ## Regras de construção
 

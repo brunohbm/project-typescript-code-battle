@@ -11,6 +11,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -99,5 +100,29 @@ button.ativa { border-color: var(--texto); }
 
 #status { margin: 0; min-height: 1.5em; color: var(--fraco); }
 
-details { color: var(--fraco); font-size: 14px; }
-details code { color: var(--texto); }
+
+/* Abas */
+#abas { display: flex; gap: 4px; padding: 8px 16px 0; border-bottom: 1px solid var(--borda); }
+#abas button { border-radius: 6px 6px 0 0; border-bottom: none; }
+#abas button[aria-selected="true"] { background: var(--fundo); border-color: var(--fraco); font-weight: 600; }
+.dica { margin: 0; color: var(--fraco); font-size: 14px; }
+button.link { background: none; border: none; padding: 0; color: var(--dev0); text-decoration: underline; }
+
+/* Documentação */
+#aba-docs { max-width: 1000px; margin: 0 auto; padding: 16px 20px 48px; }
+.doc-secao { margin-bottom: 28px; }
+.doc-secao h2 { font-size: 18px; margin: 0 0 10px; }
+.doc-nota { color: var(--fraco); font-size: 14px; }
+#aba-docs code { font-family: var(--mono); font-size: 13px; color: #ffd166; }
+#aba-docs table { border-collapse: collapse; width: 100%; font-size: 14px; }
+#aba-docs th, #aba-docs td { border: 1px solid var(--borda); padding: 6px 10px; text-align: left; vertical-align: top; }
+#aba-docs th { background: var(--painel); }
+#aba-docs .ganha { color: #06d6a0; font-weight: 600; }
+#aba-docs .perde { color: #ff8fa3; font-weight: 600; }
+.doc-exemplos { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.doc-exemplo { background: var(--painel); border: 1px solid var(--borda); border-radius: 8px; padding: 12px; min-width: 0; }
+.doc-exemplo h3 { margin: 0 0 4px; font-size: 16px; }
+.doc-exemplo p { margin: 0 0 8px; color: var(--fraco); font-size: 14px; }
+.doc-exemplo pre { margin: 0 0 8px; overflow-x: auto; background: var(--fundo); padding: 10px; border-radius: 6px; }
+.doc-exemplo pre code { color: var(--texto) !important; }
+.doc-botoes { display: flex; gap: 6px; }

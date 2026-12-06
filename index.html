@@ -14,7 +14,12 @@
       <div id="placar" aria-live="polite"></div>
     </header>
 
-    <main>
+    <nav id="abas" role="tablist">
+      <button type="button" role="tab" data-aba="arena" aria-selected="true">Arena</button>
+      <button type="button" role="tab" data-aba="docs" aria-selected="false">Golpes e API</button>
+    </nav>
+
+    <main id="aba-arena" role="tabpanel">
       <section class="dev" data-dev="0">
         <input class="nome" value="Dev 1" aria-label="Nome do dev 1" />
         <textarea class="codigo" spellcheck="false" aria-label="Código do dev 1"></textarea>
@@ -38,16 +43,7 @@
         <div id="rounds"></div>
         <button id="lutar" type="button">Lutar round 1</button>
         <p id="status" aria-live="polite"></p>
-        <details>
-          <summary>API do bot</summary>
-          <ul>
-            <li><code>function decidir(visao)</code> roda quando seu lutador está livre. Devolva <code>"ataque"</code>, <code>"agarrao"</code>, <code>"defesa"</code> ou <code>"esperar"</code>.</li>
-            <li><code>visao.frame</code>, <code>visao.eu</code> e <code>visao.oponente</code> (<code>vida</code>, <code>acao</code>, <code>fase</code>, <code>restante</code>), <code>visao.golpes</code> (frame data).</li>
-            <li>Acaso só por <code>rng()</code> (ou <code>Math.random()</code>, que vira o mesmo rng). <code>Date.now()</code> devolve o frame.</li>
-            <li>Variáveis globais duram a luta toda: dá para guardar memória entre turnos.</li>
-            <li>Erro, valor inválido, CPU ou memória estourada: o turno vale <code>"esperar"</code>. <code>console.log</code> aparece embaixo do código.</li>
-          </ul>
-        </details>
+        <p class="dica">Não sabe o que dá para fazer? Veja a aba <button type="button" class="link" data-ir-aba="docs">Golpes e API</button>.</p>
       </section>
 
       <section class="dev" data-dev="1">
@@ -56,6 +52,8 @@
         <div class="relatorio" aria-live="polite"></div>
       </section>
     </main>
+
+    <div id="aba-docs" role="tabpanel" hidden></div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

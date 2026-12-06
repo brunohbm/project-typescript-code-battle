@@ -24,8 +24,9 @@ export function decisaoValida(valor: unknown): valor is Decisao {
 }
 
 /**
- * Vantagem de quem defendeu, em frames, quando o golpe é bloqueado no 1º frame ativo.
- * Negativa = o atacante sai depois. Ex.: ataque = 6 − (2 + 14) = −10.
+ * Vantagem de quem ATACOU, em frames, quando o golpe é bloqueado no 1º frame ativo.
+ * Negativa = o atacante sai depois de quem defendeu. Ex.: ataque = 6 − (2 + 14) = −10:
+ * quem defendeu fica livre 10 frames antes.
  */
 export function vantagemNoBloqueio(golpe: "ataque" | "agarrao"): number {
   const fd = FRAME_DATA[golpe];

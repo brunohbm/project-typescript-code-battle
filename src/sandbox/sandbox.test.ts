@@ -2,6 +2,7 @@ import variant from "@jitl/quickjs-singlefile-mjs-release-sync";
 import { newQuickJSWASMModuleFromVariant, type QuickJSWASMModule } from "quickjs-emscripten-core";
 import { beforeAll, describe, expect, it } from "vitest";
 import { simular } from "../motor/simular";
+import { EXEMPLOS } from "../docs/exemplos";
 import { lutarComCodigo } from "./sandbox";
 
 let QuickJS: QuickJSWASMModule;
@@ -102,5 +103,13 @@ describe("sandbox", () => {
     const bot = `function decidir(v) { console.log("oi", v.eu.vida); return "defesa"; }`;
     const { relatorios } = lutarComCodigo(QuickJS, [bot, AGRESSIVO], 1);
     expect(relatorios[0].saidas[0]).toBe("f0: oi 100");
+  });
+});
+
+describe("exemplos da aba de documentação", () => {
+  it.each(EXEMPLOS.map((e) => [e.nome, e.codigo]))("%s roda sem erro", (_nome, codigo) => {
+    const { relatorios } = lutarComCodigo(QuickJS, [codigo, ALEATORIO], 3);
+    expect(relatorios[0].erroDeCarga).toBeNull();
+    expect(relatorios[0].erros).toEqual([]);
   });
 });

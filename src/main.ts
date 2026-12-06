@@ -1,4 +1,5 @@
 import { Application } from "pixi.js";
+import { montarDocs } from "./docs/docs";
 import { campeao, novoDuelo, placar, proximoNumero, registrar, sementeDoRound, type Duelo } from "./duelo/duelo";
 import { estadoInicial } from "./motor/passo";
 import { simular } from "./motor/simular";
@@ -222,12 +223,35 @@ function ligarControles(): void {
   );
   devs.forEach((d) => (d.nome.oninput = atualizarUi));
 
+  ligarAbas();
   ui.lutar.onclick = () => void lutarRound();
   // Semente digitada vale; se o campo ainda mostra a do duelo anterior, sorteia outra.
   ui.novoDuelo.onclick = () => {
     if (ui.semente.value === String(duelo.sementeDaPartida)) ui.semente.value = "";
     iniciarDuelo();
   };
+}
+
+function mostrarAba(aba: "arena" | "docs"): void {
+  $<HTMLElement>("#aba-arena").hidden = aba !== "arena";
+  $<HTMLElement>("#aba-docs").hidden = aba !== "docs";
+  document.querySelectorAll<HTMLButtonElement>("[data-aba]").forEach((bt) => {
+    bt.setAttribute("aria-selected", String(bt.dataset.aba === aba));
+  });
+}
+
+function ligarAbas(): void {
+  document.querySelectorAll<HTMLButtonElement>("[data-aba], [data-ir-aba]").forEach((bt) => {
+    bt.onclick = () => mostrarAba((bt.dataset.aba ?? bt.dataset.irAba) as "arena" | "docs");
+  });
+  montarDocs($<HTMLElement>("#aba-docs"), (dev, codigo) => {
+    devs[dev].codigo.value = codigo;
+    mostrarAba("arena");
+    ui.status.textContent =
+      campeao(duelo) === null
+        ? `Exemplo colado no Dev ${dev + 1}. Clique em lutar.`
+        : `Exemplo colado no Dev ${dev + 1}. Este duelo acabou: clique em Novo duelo.`;
+  });
 }
 
 async function iniciar(): Promise<void> {

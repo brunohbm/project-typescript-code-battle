@@ -40,6 +40,7 @@ function decidir(visao) {
 - `src/sandbox/`: QuickJS (WASM) num Web Worker, com limites de instruções e de memória.
 - `src/replay/`: player (escolhe o frame), eventos e render com PixiJS.
 - `src/duelo/`: melhor de 3 e semente de cada round.
+- `src/docs/`: aba "Golpes e API" (tabelas geradas da frame data) e bots de exemplo.
 - `src/main.ts`: a página.
 
 ## Stack
