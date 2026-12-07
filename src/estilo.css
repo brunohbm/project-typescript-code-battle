@@ -126,3 +126,17 @@ button.link { background: none; border: none; padding: 0; color: var(--dev0); te
 .doc-exemplo pre { margin: 0 0 8px; overflow-x: auto; background: var(--fundo); padding: 10px; border-radius: 6px; }
 .doc-exemplo pre code { color: var(--texto) !important; }
 .doc-botoes { display: flex; gap: 6px; }
+
+/* Celular */
+@media (max-width: 600px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+  header { padding: 8px 12px; gap: 8px; }
+  #placar { margin-left: 0; width: 100%; }
+  input, button, textarea { font-size: 16px; } /* evita o zoom automático do iOS */
+  .codigo { min-height: 220px; font-size: 13px; }
+  #controles button { min-height: 44px; min-width: 44px; }
+  #linha-do-tempo { width: 100%; flex-basis: 100%; }
+  #aba-docs { padding: 12px 12px 40px; }
+  .doc-secao { overflow-x: auto; }
+  #aba-docs table { font-size: 13px; min-width: 560px; }
+}
