@@ -77,16 +77,29 @@ describe("sandbox", () => {
     expect(relatorios[0].erroDeCarga).toMatch(/CPU/);
   });
 
-  it("estourar a memória perde o turno", () => {
-    const bot = `const lixo = []; function decidir() { for (;;) lixo.push(new Array(100000).fill(1)); }`;
+  it("estourar a memória perde só aquele turno, e a VM continua", () => {
+    // Estoura a memória no primeiro turno; o lixo é local e é coletado depois.
+    const bot = `
+      let primeiro = true;
+      function decidir() {
+        if (primeiro) {
+          primeiro = false;
+          const lixo = [];
+          for (;;) lixo.push(new Array(100000).fill(1));
+        }
+        return "defesa";
+      }`;
     const { log, relatorios } = lutarComCodigo(QuickJS, [bot, AGRESSIVO], 1);
-    expect(decisoesDe(log, 0)[0]).toBe("esperar");
-    expect(relatorios[0].turnosPerdidos).toBeGreaterThan(0);
+    const decisoes = decisoesDe(log, 0);
+    expect(decisoes[0]).toBe("esperar");
+    expect(decisoes.slice(1).every((d) => d === "defesa")).toBe(true);
+    expect(relatorios[0].turnosPerdidos).toBe(1);
   });
 
   it("um turno caro mas dentro do limite passa, e o resultado é sempre o mesmo", () => {
     // Trabalho perto do limite: se o limite dependesse do relógio, isso oscilaria.
-    const bot = `function decidir(v) { let s = 0; for (let i = 0; i < 200000; i++) s += i % 7; return s > 0 ? "defesa" : "ataque"; }`;
+    // Só nos primeiros turnos, para o teste não ficar lento.
+    const bot = `let n = 0; function decidir(v) { if (n++ > 20) return "defesa"; let s = 0; for (let i = 0; i < 200000; i++) s += i % 7; return s > 0 ? "defesa" : "ataque"; }`;
     const x = lutarComCodigo(QuickJS, [bot, AGRESSIVO], 1);
     const y = lutarComCodigo(QuickJS, [bot, AGRESSIVO], 1);
     expect(x.relatorios[0].erros).toEqual([]);
